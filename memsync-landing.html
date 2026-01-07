@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemSync - Encrypted Memory Sync for Claude Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 8rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f0f4ff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 2rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .security-badge::before {
+            content: "🔒";
+            font-size: 1.2rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: #fafafa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            color: #1a1a1a;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 6rem 0;
+        }
+
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+            border: 2px solid #e5e5e5;
+        }
+
+        .device-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .device {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .device-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .device-label {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .sync-arrow {
+            font-size: 2rem;
+            color: #667eea;
+            margin: 0 1rem;
+        }
+
+        .relay-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 400px;
+        }
+
+        .relay-box h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .relay-box p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Privacy Section */
+        .privacy-focus {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .privacy-focus h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-focus p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .privacy-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .privacy-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .privacy-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .device-row {
+                flex-direction: column;
+            }
+
+            .sync-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">M</div>
+                MemSync
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Your Claude Code Memory,<br>Synced & Encrypted</h1>
+                <p class="subtitle">Persistent context across all your devices. End-to-end encrypted. Your data stays yours.</p>
+                <a href="#" class="cta-button">Join the Waitlist</a>
+                <div class="security-badge">Zero-knowledge encryption • We can't read your data</div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Sync-Native Memory for Claude Code</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Persistent Memory</h3>
+                        <p>Claude remembers your coding sessions, tool usage, and semantic observations. Context flows naturally across conversations.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Multi-Device Sync</h3>
+                        <p>Work seamlessly across your laptop, desktop, and any machine running Claude Code. Your context follows you everywhere.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>End-to-End Encrypted</h3>
+                        <p>Your data is encrypted on your device before it leaves. Our relay can't read it—only store and forward encrypted blobs.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Offline-First</h3>
+                        <p>Full functionality without connectivity. Sync happens in the background when you're online. No interruptions to your flow.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Concurrent Sessions</h3>
+                        <p>Run multiple Claude Code sessions on the same machine. Single daemon handles all coordination and sync.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Semantic Search</h3>
+                        <p>Vector embeddings power intelligent retrieval. Surface relevant context from all your past work across projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+
+                <div class="architecture-diagram">
+                    <div class="device-row">
+                        <div class="device">
+                            <div class="device-icon">💻</div>
+                            <div class="device-label">Laptop</div>
+                        </div>
+                        <div class="device">
+                            <div class="device-icon">🖥️</div>
+                            <div class="device-label">Desktop</div>
+                        </div>
+                        <div class="device">
+                            <div class="device-icon">⚙️</div>
+                            <div class="device-label">Workstation</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <div class="sync-arrow">↓</div>
+                        <p style="color: #666; margin-top: 1rem;">Encrypted observations from Claude Code sessions</p>
+                    </div>
+
+                    <div class="relay-box">
+                        <h4>🔒 MemSync Relay</h4>
+                        <p>Stores opaque encrypted blobs • Cannot decrypt your data • Broadcasts to your devices</p>
+                    </div>
+
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <div class="sync-arrow">↓</div>
+                        <p style="color: #666; margin-top: 1rem;">Encrypted blobs synced back to all devices</p>
+                    </div>
+
+                    <div class="device-row">
+                        <div class="device">
+                            <div class="device-icon">🔓</div>
+                            <div class="device-label">Local Decrypt</div>
+                        </div>
+                        <div class="device">
+                            <div class="device-icon">💾</div>
+                            <div class="device-label">SQLite + Vectors</div>
+                        </div>
+                        <div class="device">
+                            <div class="device-icon">✨</div>
+                            <div class="device-label">Context Injection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy-focus">
+            <div class="container">
+                <h2>Privacy by Design</h2>
+                <p>We built MemSync on the principle that your code and context are yours alone. Our relay service is zero-knowledge—we literally cannot read your data even if we wanted to.</p>
+
+                <div class="privacy-features">
+                    <div class="privacy-item">
+                        <h4>🔐 Client-Side Encryption</h4>
+                        <p>Data encrypted on your device before transmission</p>
+                    </div>
+                    <div class="privacy-item">
+                        <h4>🔑 Your Keys Only</h4>
+                        <p>Keys never leave your machines</p>
+                    </div>
+                    <div class="privacy-item">
+                        <h4>👁️ Opaque Blobs</h4>
+                        <p>Relay sees only encrypted binary data</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to sync?</h2>
+                <p class="subtitle" style="font-size: 1.2rem;">MemSync is coming soon. Join the waitlist for early access.</p>
+                <a href="#" class="cta-button">Get Early Access</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MemSync. Privacy-first sync for Claude Code.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                <a href="#" style="color: #667eea; text-decoration: none; margin: 0 1rem;">Documentation</a>
+                <a href="#" style="color: #667eea; text-decoration: none; margin: 0 1rem;">GitHub</a>
+                <a href="#" style="color: #667eea; text-decoration: none; margin: 0 1rem;">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
